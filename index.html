@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopPulse — Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-name">ShopPulse</span>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-item active"><span class="nav-icon">⬡</span> Dashboard</a>
+      <a href="#" class="nav-item"><span class="nav-icon">◻</span> Products</a>
+      <a href="#" class="nav-item"><span class="nav-icon">◈</span> Orders</a>
+      <a href="#" class="nav-item"><span class="nav-icon">◯</span> Customers</a>
+      <a href="#" class="nav-item"><span class="nav-icon">◧</span> Analytics</a>
+      <a href="#" class="nav-item"><span class="nav-icon">◰</span> Marketing</a>
+      <a href="#" class="nav-item"><span class="nav-icon">◱</span> Inventory</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-avatar">NK</div>
+      <div class="user-info">
+        <span class="user-name">Nikita K.</span>
+        <span class="user-role">Store Admin</span>
+      </div>
+      <span class="settings-icon">⚙</span>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Dashboard</h1>
+        <span class="page-date" id="current-date"></span>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="text" placeholder="Search orders, products..."/>
+        </div>
+        <div class="notif-btn">
+          <span>🔔</span>
+          <span class="notif-badge">4</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card accent-green">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Revenue</span>
+          <span class="kpi-badge up">↑ 12.4%</span>
+        </div>
+        <div class="kpi-value">₹18,42,390</div>
+        <div class="kpi-sub">vs ₹16,38,200 last month</div>
+        <div class="kpi-sparkline">
+          <canvas id="spark1" width="100" height="36"></canvas>
+        </div>
+      </div>
+      <div class="kpi-card accent-blue">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Orders</span>
+          <span class="kpi-badge up">↑ 8.1%</span>
+        </div>
+        <div class="kpi-value">3,847</div>
+        <div class="kpi-sub">+284 from last month</div>
+        <div class="kpi-sparkline">
+          <canvas id="spark2" width="100" height="36"></canvas>
+        </div>
+      </div>
+      <div class="kpi-card accent-orange">
+        <div class="kpi-top">
+          <span class="kpi-label">New Customers</span>
+          <span class="kpi-badge down">↓ 3.2%</span>
+        </div>
+        <div class="kpi-value">1,204</div>
+        <div class="kpi-sub">vs 1,245 last month</div>
+        <div class="kpi-sparkline">
+          <canvas id="spark3" width="100" height="36"></canvas>
+        </div>
+      </div>
+      <div class="kpi-card accent-purple">
+        <div class="kpi-top">
+          <span class="kpi-label">Avg Order Value</span>
+          <span class="kpi-badge up">↑ 5.7%</span>
+        </div>
+        <div class="kpi-value">₹4,789</div>
+        <div class="kpi-sub">vs ₹4,531 last month</div>
+        <div class="kpi-sparkline">
+          <canvas id="spark4" width="100" height="36"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="charts-row">
+      <!-- Revenue Chart -->
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Revenue Overview</h2>
+            <p class="chart-sub">Monthly revenue & orders for 2024</p>
+          </div>
+          <div class="chart-tabs">
+            <button class="tab active">Monthly</button>
+            <button class="tab">Weekly</button>
+            <button class="tab">Daily</button>
+          </div>
+        </div>
+        <canvas id="revenueChart" height="95"></canvas>
+      </div>
+
+      <!-- Category Donut -->
+      <div class="chart-card narrow">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Sales by Category</h2>
+            <p class="chart-sub">This month</p>
+          </div>
+        </div>
+        <canvas id="categoryChart" height="170"></canvas>
+        <div class="donut-legend" id="donutLegend"></div>
+      </div>
+    </section>
+
+    <!-- Bottom Row -->
+    <section class="bottom-row">
+      <!-- Recent Orders -->
+      <div class="table-card">
+        <div class="chart-header">
+          <h2 class="chart-title">Recent Orders</h2>
+          <a href="#" class="view-all">View all →</a>
+        </div>
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="right-panel">
+        <!-- Top Products -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">Top Products</h2>
+            <a href="#" class="view-all">See all</a>
+          </div>
+          <div class="products-list" id="productsList"></div>
+        </div>
+
+        <!-- Traffic Sources -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">Traffic Sources</h2>
+          </div>
+          <canvas id="trafficChart" height="160"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
